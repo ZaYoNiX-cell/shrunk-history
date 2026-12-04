@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""upload.py — YouTube Data API v3 upload for approved Shorts. Stdlib only. UNTESTED until Elias
-creates the channel + OAuth client (see SPEC.md "Elias's part").
+"""upload.py — "Shrunk History uploader": uploads approved Shorts to the Shrunk History channel
+through the YouTube Data API v3 (videos.insert, youtube.upload scope only). Stdlib only.
 
-    python3 upload.py auth                         # one-time: browser consent -> refresh token
+    python3 upload.py auth [--no-browser]          # one-time: browser consent -> refresh token
     python3 upload.py run runs/2026-12-01-arecibo [--publish-at 2026-12-01T17:00:00+01:00]
 
-Setup (Elias): Google Cloud project -> enable "YouTube Data API v3" -> OAuth client (Desktop app)
--> download the JSON to ~/.config/diorama/client_secret.json. Then `python3 upload.py auth`.
+Setup: Google Cloud project -> enable "YouTube Data API v3" -> OAuth client (Desktop app)
+-> save the JSON to ~/.config/diorama/client_secret.json (mode 600). Then `python3 upload.py auth`.
+The refresh token is written to ~/.config/diorama/youtube-token.json (mode 600); delete it, or
+revoke access in the Google Account, to end access.
 
 Quota: an upload costs 1600 of the default 10,000 units/day (max 6/day).
 Unverified API projects can only upload PRIVATE videos until the project passes Google's audit;
